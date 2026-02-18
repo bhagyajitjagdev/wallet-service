@@ -1,0 +1,8 @@
+from fastapi import APIRouter
+
+from src.modules.assets import router as assets_router
+from src.modules.users import router as users_router
+
+api_router = APIRouter(prefix="/api/v1")
+api_router.include_router(assets_router)
+api_router.include_router(users_router)
